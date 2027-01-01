@@ -49,14 +49,14 @@ a{color:inherit}
 .tapdown{display:grid;place-items:center;width:52px;height:52px;margin:18px auto 0;border-radius:50%;background:var(--coral);animation:bob 1.8s ease-in-out infinite}
 .tapdown svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @keyframes bob{0%,100%{transform:none}50%{transform:translateY(8px)}}
-.tag u{margin-left:auto;text-decoration:none;color:var(--coral);letter-spacing:.04em;text-transform:none;font-size:13px}
+.tag u{margin-left:auto;text-decoration:none;color:var(--coral);letter-spacing:.02em;text-transform:none;font-size:12px}
 
 /* ---------- gallery ---------- */
 .swipehint{margin:30px 0 0;text-align:center;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .gallery{display:flex;align-items:flex-start;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:18px max(20px,calc((100vw - 1180px)/2 + 20px)) 34px;scroll-padding-inline:max(20px,calc((100vw - 1180px)/2 + 20px))}
 .gallery::-webkit-scrollbar{display:none}
-.slot{flex:0 0 min(82vw,360px);scroll-snap-align:start;display:block}
-@media (max-width:759px){.gallery{scroll-padding-inline:9vw;padding-inline:9vw}.slot{scroll-snap-align:center}}
+.slot{flex:0 0 min(72vw,280px);scroll-snap-align:start;display:block}
+@media (max-width:759px){.gallery{scroll-padding-inline:14vw;padding-inline:14vw}.slot{scroll-snap-align:center}}
 .cnav{display:flex;align-items:center;justify-content:center;gap:16px;padding:0 20px 64px}
 .cnav button.arrow{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;transition:border-color .2s,opacity .2s}
 .cnav button.arrow:hover{border-color:var(--ink)}
@@ -65,14 +65,16 @@ a{color:inherit}
 .dots{display:flex;gap:8px}
 .dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:#cfc7ba;cursor:pointer;transition:background .2s,width .2s}
 .dots button[aria-current=true]{background:var(--coral);width:24px;border-radius:9px}
-.tag{display:flex;align-items:center;gap:8px;margin:0 4px 12px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tag{display:flex;align-items:center;gap:7px;margin:0 2px 12px;white-space:nowrap;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .tag b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;letter-spacing:0}
+.card{display:block;position:relative;aspect-ratio:1/1.62;border-radius:22px;background:#ebe4d8;border:1px solid var(--line);overflow:hidden;text-decoration:none;box-shadow:0 1px 2px rgba(18,32,40,.05),0 18px 36px -18px rgba(18,32,40,.3);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+.card .ad{position:absolute;left:50%;top:50%;width:320px;transform:translate(-50%,-50%) scale(var(--s,.8));box-shadow:0 10px 26px -10px rgba(18,32,40,.35) !important;pointer-events:none}
 .ad{display:block;text-decoration:none;color:#1c1e21;background:#fff;border-radius:18px;overflow:hidden;font-family:var(--ui);
   box-shadow:0 1px 2px rgba(18,32,40,.06),0 10px 24px -8px rgba(18,32,40,.14),0 36px 70px -28px rgba(18,32,40,.32);
   transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
-.ad:hover,.ad:focus-visible{transform:translateY(-8px);box-shadow:0 2px 4px rgba(18,32,40,.06),0 18px 34px -10px rgba(18,32,40,.18),0 54px 90px -30px rgba(18,32,40,.42)}
-.ad:focus-visible{outline:3px solid rgba(225,85,63,.5);outline-offset:4px}
-.ad:active{transform:translateY(-2px)}
+.card:hover,.card:focus-visible{transform:translateY(-8px);box-shadow:0 2px 4px rgba(18,32,40,.06),0 18px 34px -10px rgba(18,32,40,.18),0 54px 90px -30px rgba(18,32,40,.42)}
+.card:focus-visible{outline:3px solid rgba(225,85,63,.5);outline-offset:4px}
+.card:active{transform:translateY(-2px)}
 .why{margin:14px 6px 0;font-size:14px;line-height:1.5;color:#34434b}
 .why strong{font-family:var(--serif);font-weight:500;font-size:17px;display:block;color:var(--ink)}
 
@@ -210,7 +212,7 @@ a{color:inherit}
 }
 footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
 .intro h1{margin-bottom:24px}
-@media (prefers-reduced-motion:reduce){.tapdown{animation:none}.ad{transition:none}}
+@media (prefers-reduced-motion:reduce){.tapdown{animation:none}.card{transition:none}}
 </style>
 </head>
 <body>
@@ -239,7 +241,7 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
   <!-- 1 -->
   <div class="slot">
     <p class="tag"><b>1</b>Facebook · Feed<u>Tap to open →</u></p>
-    <a class="ad" href="story.html?from=ads" aria-label="Ad 1, the photo. Opens the landing page.">
+    <a class="card" href="story.html?from=ads" aria-label="Ad 1, the photo. Opens the landing page."><div class="ad">
       <div class="fb-head"><span class="av">AJ</span><div><b>Austin Jones Real Estate</b><small>Sponsored</small></div><i>···</i></div>
       <p class="fb-text">Joe messaged me looking for a great deal in Santa Barbara. A few months later he had the keys to a Craftsman that never hit the market. Here's how we did it.</p>
       <div class="cr cr1">
@@ -252,27 +254,27 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
         <span><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Comment</span>
         <span><svg class="ic" viewBox="0 0 24 24"><path d="M13 5l7 7-7 7v-4c-5 0-8 1-9 4 0-6 3-10 9-10z"/></svg>Share</span>
       </div>
-    </a>
+    </div></a>
     <p class="why"><strong>The photo</strong>A real client on a real porch. It's the proof, so it leads.</p>
   </div>
 
   <!-- 3 story (placed second so columns balance) -->
   <div class="slot">
     <p class="tag"><b>2</b>Instagram · Story<u>Tap to open →</u></p>
-    <a class="ad story" href="story.html?from=ads" aria-label="Ad 2, the story. Opens the landing page.">
+    <a class="card" href="story.html?from=ads" aria-label="Ad 2, the story. Opens the landing page."><div class="ad story">
       <img class="bg" src="joe-austin.jpg" alt="">
       <div class="st-bar"><i></i><i></i><i></i></div>
       <div class="st-head"><span class="av">AJ</span><div><b>austin.j0nes</b><small>Sponsored</small></div></div>
       <span class="stamp">Off-market</span>
       <div class="st-bot"><h3>This Santa Barbara home was <em>never listed.</em></h3><p>Joe got it anyway. <b>See how.</b></p><span>Learn more ›</span></div>
-    </a>
+    </div></a>
     <p class="why"><strong>The full-screen one</strong>Five words and a face. Built for a thumb that's already swiping.</p>
   </div>
 
   <!-- DM -->
   <div class="slot mid">
     <p class="tag"><b>3</b>Instagram · Feed<u>Tap to open →</u></p>
-    <a class="ad" href="story.html?from=ads" aria-label="Ad 3, the DM. Opens the landing page.">
+    <a class="card" href="story.html?from=ads" aria-label="Ad 3, the DM. Opens the landing page."><div class="ad">
       <div class="ig-head"><span class="av">AJ</span><div><b>austin.j0nes</b><small>Sponsored</small></div><i>···</i></div>
       <div class="cr cr2">
         <h3>It started <em>with a DM.</em></h3>
@@ -292,14 +294,14 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
         <svg class="ic" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
       </div>
       <p class="ig-cap"><b>austin.j0nes</b> One message. A few months of patience. A Craftsman that never hit the public sites.</p>
-    </a>
+    </div></a>
     <p class="why"><strong>The DM</strong>It reads like a conversation, so it doesn't feel like an ad. Recreated chat, real ending.</p>
   </div>
 
   <!-- zillow vs off-market -->
   <div class="slot">
     <p class="tag"><b>4</b>Facebook · Feed<u>Tap to open →</u></p>
-    <a class="ad" href="story.html?from=ads" aria-label="Ad 4, Zillow versus off-market. Opens the landing page.">
+    <a class="card" href="story.html?from=ads" aria-label="Ad 4, Zillow versus off-market. Opens the landing page."><div class="ad">
       <div class="fb-head"><span class="av">AJ</span><div><b>Austin Jones Real Estate</b><small>Sponsored</small></div><i>···</i></div>
       <p class="fb-text">Scrolling Zillow won't show you the best deals in Santa Barbara. Some homes sell without ever being listed. Joe's Craftsman was one of them.</p>
       <div class="cr cr4">
@@ -316,21 +318,21 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
         <span><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Comment</span>
         <span><svg class="ic" viewBox="0 0 24 24"><path d="M13 5l7 7-7 7v-4c-5 0-8 1-9 4 0-6 3-10 9-10z"/></svg>Share</span>
       </div>
-    </a>
+    </div></a>
     <p class="why"><strong>The contrast</strong>It names the habit every buyer has, then shows the way around it.</p>
   </div>
 
   <!-- google -->
   <div class="slot">
     <p class="tag"><b>5</b>Google · Search<u>Tap to open →</u></p>
-    <a class="ad g" href="story.html?from=ads" aria-label="Ad 5, Google search. Opens the landing page.">
+    <a class="card" href="story.html?from=ads" aria-label="Ad 5, Google search. Opens the landing page."><div class="ad g">
       <div class="g-bar"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><span>off market homes santa barbara</span></div>
       <p class="g-sp">Sponsored</p>
       <div class="g-site"><span class="av">AJ</span><div><b>Austin Jones</b><small>www.investor805.com</small></div></div>
       <h3>Off-Market Homes in Santa Barbara | Never Listed on Zillow</h3>
       <p>See how one buyer found a Craftsman that never hit the market. Tell Austin what you're looking for, from Ventura to the Santa Ynez Valley. Takes 30 seconds.</p>
       <div class="g-links"><div>Read Joe's story</div><div>Fix and flip deals</div><div>Get on the off-market list</div></div>
-    </a>
+    </div></a>
     <p class="why"><strong>The search ad</strong>Facebook finds people who weren't looking. This one catches the people who already are.</p>
   </div>
 
@@ -385,7 +387,15 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
   prev.addEventListener('click', function(){ go(cur() - 1) });
   next.addEventListener('click', function(){ var c = cur(); go(c + 1) });
   var t; g.addEventListener('scroll', function(){ clearTimeout(t); t = setTimeout(sync, 60) }, { passive: true });
-  addEventListener('resize', sync); sync();
+  function fitAds(){
+    slots.forEach(function(s){
+      var c = s.querySelector('.card'), a = c.querySelector('.ad'), pad = 14;
+      a.style.setProperty('--s', Math.min((c.clientWidth - pad * 2) / a.offsetWidth, (c.clientHeight - pad * 2) / a.offsetHeight).toFixed(4));
+    });
+  }
+  fitAds(); addEventListener('load', fitAds);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAds);
+  addEventListener('resize', function(){ fitAds(); sync() }); sync();
 })();
 </script>
 </body>
