@@ -33,7 +33,7 @@ p{margin:0}
 /* ---------- top bar ---------- */
 .top{position:absolute;top:0;left:0;right:0;z-index:5;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;color:#fff}
 .top b{font-family:var(--serif);font-weight:500;font-size:19px}
-.top a{font-size:13px;font-weight:600;color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;background:rgba(18,32,40,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.top a{order:-1;font-size:16px;font-weight:600;color:#fff;text-decoration:none;padding:11px 18px;border-radius:999px;background:rgba(18,32,40,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .top span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
 
 /* ---------- hero ---------- */
@@ -137,7 +137,10 @@ figure{margin:0}
 
 /* ---------- why ---------- */
 .why{background:#fff;padding:64px 0;margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.why h2{font-size:clamp(26px,6vw,38px);max-width:18ch;margin:10px 0 28px}
+.why h2{font-size:clamp(46px,13vw,84px);line-height:1;margin:0 0 14px}
+.why h2 em{color:var(--coral);white-space:nowrap}
+.why-a{font-size:clamp(17px,4.4vw,21px);color:#34434b;max-width:30ch;margin:0 0 30px}
+@media (min-width:760px){.why h2,.why-a{text-align:center;margin-left:auto;margin-right:auto}}
 .why-grid{display:grid;gap:14px}
 .why-grid div{padding:20px;border-radius:16px;background:var(--sand)}
 .why-grid strong{display:block;font-family:var(--serif);font-weight:500;font-size:20px;margin-bottom:4px}
@@ -295,8 +298,8 @@ footer a{color:inherit}
 
 <section class="why">
   <div class="wrap">
-    <p class="eyebrow rv">Why off-market</p>
-    <h2 class="rv">On Zillow, you compete with everyone refreshing their feed.</h2>
+    <h2 class="why-q rv">Why <em>off-market?</em></h2>
+    <p class="why-a rv">On Zillow, you compete with everyone refreshing their feed.</p>
     <div class="why-grid">
       <div class="rv"><strong>Far less competition</strong><span>Most buyers never hear about these homes, so you aren't bidding against a crowd.</span></div>
       <div class="rv"><strong>Room to think</strong><span>You get time to run the numbers and negotiate from a stronger position.</span></div>
@@ -343,23 +346,24 @@ footer a{color:inherit}
 
         <div class="step" data-step="2">
           <h3>Where, and what budget?</h3>
-          <label>Areas <span>(pick any)</span></label>
+          <label>Areas <span>(select all that apply)</span></label>
           <div class="chips" id="areas">
             <button type="button" class="chip">Santa Barbara</button>
             <button type="button" class="chip">Montecito</button>
-            <button type="button" class="chip">Goleta</button>
+            <button type="button" class="chip">Summerland</button>
             <button type="button" class="chip">Carpinteria</button>
+            <button type="button" class="chip">Goleta</button>
             <button type="button" class="chip">Ventura</button>
             <button type="button" class="chip">Santa Ynez Valley</button>
           </div>
-          <label for="budget">Budget</label>
-          <select id="budget">
-            <option value="">Not sure yet</option>
-            <option>Under $1M</option>
-            <option>$1M to $1.5M</option>
-            <option>$1.5M to $2.5M</option>
-            <option>$2.5M and up</option>
-          </select>
+          <label>Budget</label>
+          <div class="chips" id="budget">
+            <button type="button" class="chip">Under $1M</button>
+            <button type="button" class="chip">$1M to $1.5M</button>
+            <button type="button" class="chip">$1.5M to $2.5M</button>
+            <button type="button" class="chip">$2.5M and up</button>
+            <button type="button" class="chip">Not sure yet</button>
+          </div>
           <button type="button" class="btn" data-next>Next</button>
         </div>
 
@@ -414,7 +418,12 @@ var FORM_ENDPOINT = "";
   var $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)) };
 
   /* pitch mode: when opened from the ad gallery, show a way back */
-  if (/[?&]from=ads/.test(location.search)) { $('#backads').hidden = false; $('#loc').hidden = true }
+  var from = (location.search.match(/[?&]from=(ads|links)/) || [])[1];
+  if (from) {
+    var back = $('#backads');
+    if (from === 'links') { back.href = 'links.html'; back.textContent = '\u2190 Back' }
+    back.hidden = false; $('#loc').hidden = true;
+  }
 
   /* reveal on scroll */
   if ('IntersectionObserver' in window) {
@@ -464,9 +473,16 @@ var FORM_ENDPOINT = "";
       c.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   });
+  $$('#budget .chip').forEach(function(c){
+    c.setAttribute('aria-pressed', 'false');
+    c.addEventListener('click', function(){
+      $$('#budget .chip').forEach(function(x){ x.classList.remove('sel'); x.setAttribute('aria-pressed', 'false') });
+      c.classList.add('sel'); c.setAttribute('aria-pressed', 'true');
+    });
+  });
   $('[data-next]').addEventListener('click', function(){
     data.areas = $$('#areas .chip.sel').map(function(c){ return c.textContent });
-    data.budget = $('#budget').value;
+    var bsel = $('#budget .chip.sel'); data.budget = bsel ? bsel.textContent : '';
     show(3);
   });
   $('#back').addEventListener('click', function(){ show(cur - 1) });
