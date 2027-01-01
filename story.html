@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Off-Market Homes in Santa Barbara | Austin Jones</title>
+<meta name="description" content="Joe's Santa Barbara home was never on Zillow. See how he found it, and get on the off-market list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --ink:#122028; --sand:#F7F3ED; --white:#fff; --coral:#E1553F; --coral-d:#C4432F;
+  --sea:#1F5F6B; --line:#E6DFD5; --muted:#5b6a72;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;line-height:1.1;margin:0}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.narrow{max-width:640px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 26px;border-radius:999px;border:0;background:var(--coral);color:#fff;font:600 16px var(--sans);text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--coral-d);transform:translateY(-1px)}
+.btn:focus-visible,.choice:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(225,85,63,.45);outline-offset:2px}
+
+/* ---------- top bar ---------- */
+.top{position:absolute;top:0;left:0;right:0;z-index:5;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;color:#fff}
+.top b{font-family:var(--serif);font-weight:500;font-size:19px}
+.top a{font-size:13px;font-weight:600;color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;background:rgba(18,32,40,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.top span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden}
+.hero-img{position:relative;height:62vh;min-height:380px;max-height:620px;overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero-img:after{content:"";position:absolute;inset:0 0 -2px 0;background:linear-gradient(180deg,rgba(18,32,40,.55) 0%,rgba(18,32,40,0) 22%,rgba(18,32,40,0) 50%,rgba(18,32,40,.92) 88%,var(--ink) 97%)}
+.hero-copy{position:relative;margin-top:-110px;padding:0 22px 44px}
+.hero h1{font-size:clamp(36px,9.5vw,64px);margin:12px 0 16px}
+.hero h1 em{font-style:italic;color:#F4A08F}
+.hero p.lede{font-size:18px;color:rgba(255,255,255,.82);max-width:34ch;margin-bottom:24px}
+.hero .eyebrow{color:#F4A08F}
+.hero small{display:block;margin-top:14px;font-size:13px;color:rgba(255,255,255,.6)}
+@media (min-width:900px){
+  .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:100vh}
+  .hero-img{order:2;height:100vh;max-height:none}
+  .hero-img:after{background:linear-gradient(90deg,var(--ink) 0%,rgba(18,32,40,0) 30%)}
+  .hero-copy{margin:0;padding:120px 40px 80px 64px}
+  .hero p.lede{font-size:20px}
+}
+
+/* ---------- hero: scroll cue + opening animation ---------- */
+.cue{display:inline-flex;align-items:center;gap:14px;color:#fff;text-decoration:none;font:500 20px var(--serif);font-style:italic;padding:6px 0}
+.cue .arrow{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--coral);animation:bob 1.8s ease-in-out 2.6s infinite}
+.cue .arrow svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cue:hover .arrow{background:var(--coral-d)}
+.cue:focus-visible{outline:3px solid rgba(225,85,63,.6);outline-offset:6px;border-radius:8px}
+.hero h1 .l{display:inline-block}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(7px)}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes settle{from{transform:scale(1.1)}to{transform:none}}
+.js .hero-img img{animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both,fadein 1s ease both}
+.js .top{animation:fadein 1s ease .2s both}
+.js .hero .eyebrow,.js .hero h1 .l,.js .hero .lede,.js .hero .cue{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.js .hero .eyebrow{animation-delay:.5s}
+.js .hero h1 .l{animation-delay:.8s}
+.js .hero h1 em.l{animation-delay:1.25s}
+.js .hero .lede{animation-delay:1.8s}
+.js .hero .cue{animation-delay:2.4s}
+@media (prefers-reduced-motion:reduce){.js .hero *,.js .top,.cue .arrow,.ask .down{animation:none !important}}
+
+/* ---------- reveal ---------- */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+/* ---------- story ---------- */
+.story{padding:72px 0 24px}
+.story-head{text-align:center;margin-bottom:48px}
+.story-head h2{font-size:clamp(28px,6.5vw,42px);margin-top:10px}
+.beats{position:relative;max-width:640px;margin:0 auto;padding-left:44px}
+.beats:before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.rail{position:absolute;left:15px;top:8px;width:2px;height:0;background:var(--coral);transition:height .15s linear}
+.beat{position:relative;padding-bottom:56px}
+.beat:last-child{padding-bottom:8px}
+.beat .num{position:absolute;left:-44px;top:0;width:32px;height:32px;border-radius:50%;background:var(--sand);border:2px solid var(--line);display:grid;place-items:center;font:600 13px var(--sans);color:var(--muted);transition:background .4s,border-color .4s,color .4s}
+.beat.in .num{background:var(--coral);border-color:var(--coral);color:#fff}
+.beat .when{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.beat h3{font-size:clamp(24px,5.6vw,32px);margin:6px 0 10px}
+.beat p{color:#34434b}
+.card{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(18,32,40,.04),0 14px 32px -16px rgba(18,32,40,.16)}
+
+/* chat */
+.chat{display:flex;flex-direction:column;gap:8px}
+.chat-top{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.chat-top i{width:30px;height:30px;border-radius:50%;background:linear-gradient(45deg,#fdf497,#fd5949 45%,#d6249f 70%,#285aeb);display:block}
+.bubble{max-width:84%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.4}
+.bubble.them{align-self:flex-start;background:#EFEAE2;border-bottom-left-radius:6px}
+.bubble.me{align-self:flex-end;background:var(--sea);color:#fff;border-bottom-right-radius:6px}
+.js .bubble{opacity:0;transform:translateY(10px) scale(.97);transition:opacity .45s ease,transform .45s ease}
+.js .beat.in .bubble{opacity:1;transform:none}
+.js .beat.in .bubble:nth-child(2){transition-delay:.35s}
+.js .beat.in .bubble:nth-child(3){transition-delay:1.25s}
+.js .beat.in .bubble:nth-child(4){transition-delay:2.15s}
+.note{margin-top:10px;font-size:12px;color:var(--muted);text-align:center}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start}
+.steps b{width:36px;height:36px;border-radius:10px;background:var(--sand);display:grid;place-items:center;font-family:var(--serif);font-size:18px;font-weight:500;color:var(--coral)}
+.steps strong{display:block;font-weight:600}
+.steps span{font-size:15px;color:var(--muted)}
+
+/* listing card */
+.ghost{position:relative;overflow:hidden;padding:0}
+.ghost-img{height:150px;background:repeating-linear-gradient(135deg,#ece6dc 0 14px,#e4ddd1 14px 28px);display:grid;place-items:center}
+.stamp{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--coral);border:2px solid var(--coral);border-radius:6px;padding:8px 14px;background:rgba(255,255,255,.85);transform:rotate(-6deg) scale(1.6);opacity:0;transition:transform .5s cubic-bezier(.2,1.4,.4,1) .5s,opacity .3s ease .5s}
+.beat.in .stamp{transform:rotate(-6deg) scale(1);opacity:1}
+html:not(.js) .stamp{transform:rotate(-6deg);opacity:1}
+.ghost-body{padding:16px 20px 18px}
+.ghost-body strong{display:block;font-family:var(--serif);font-weight:500;font-size:20px}
+.ghost-body span{font-size:14px;color:var(--muted)}
+.zrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.zrow em{font-style:normal;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--sand);color:var(--muted)}
+.zrow em s{text-decoration-thickness:2px;text-decoration-color:var(--coral)}
+
+.keys{padding:0;overflow:hidden}
+.keys img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 58%}
+.keys figcaption{padding:14px 20px 16px;font-size:14px;color:var(--muted)}
+figure{margin:0}
+
+/* ---------- why ---------- */
+.why{background:#fff;padding:64px 0;margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why h2{font-size:clamp(26px,6vw,38px);max-width:18ch;margin:10px 0 28px}
+.why-grid{display:grid;gap:14px}
+.why-grid div{padding:20px;border-radius:16px;background:var(--sand)}
+.why-grid strong{display:block;font-family:var(--serif);font-weight:500;font-size:20px;margin-bottom:4px}
+.why-grid span{font-size:15px;color:#34434b}
+.quote{margin-top:28px;padding-left:18px;border-left:3px solid var(--coral);font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.4}
+.quote cite{display:block;margin-top:8px;font:500 14px var(--sans);font-style:normal;color:var(--muted)}
+@media (min-width:760px){.why-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- form ---------- */
+.join{background:var(--sea);color:#fff;padding:64px 0 72px}
+.join-stack{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ask .q{font:italic 500 clamp(22px,5.6vw,28px) var(--serif);color:#9FD4DC}
+.ask .down{display:grid;place-items:center;width:44px;height:44px;margin:14px auto 18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);animation:bob 1.8s ease-in-out infinite}
+.ask .down svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.join h2{font-size:clamp(38px,10vw,60px);margin:0 0 14px}
+.join h2 em{font-style:italic;color:#FFB8A8}
+.join p.lede{color:rgba(255,255,255,.85);max-width:40ch;margin:0 auto;font-size:18px}
+.perks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 28px}
+.perks span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
+.join .form{width:100%;max-width:520px;text-align:left}
+.form{background:#fff;color:var(--ink);border-radius:22px;padding:24px 22px 22px;box-shadow:0 24px 60px -24px rgba(0,0,0,.45)}
+.prog{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:6px}
+.prog i{display:block;height:100%;width:25%;background:var(--coral);border-radius:4px;transition:width .4s ease}
+.stepno{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.step{display:none}
+.step.on{display:block;animation:stepin .4s ease}
+@keyframes stepin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.step h3{font-size:24px;margin-bottom:16px}
+.choices{display:grid;gap:10px}
+.choice{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--sand);font:600 16px var(--sans);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+.choice:hover{border-color:var(--ink);background:#fff}
+.choice:active{transform:scale(.985)}
+.choice small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.choice svg{flex:none;width:26px;height:26px;stroke:var(--coral);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.choice.sel{border-color:var(--coral);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--sand);font:500 15px var(--sans);color:var(--ink);cursor:pointer;transition:all .2s}
+.chip.sel{background:var(--ink);border-color:var(--ink);color:#fff}
+label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+label span{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],select{width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:400 16px var(--sans);color:var(--ink);margin-bottom:14px;appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23122028' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+input.bad{border-color:var(--coral)}
+.err{display:none;color:var(--coral-d);font-size:14px;margin:-6px 0 12px}
+.err.on{display:block}
+.form .btn{width:100%}
+.back{display:inline-block;margin-top:12px;background:none;border:0;padding:6px 0;font:500 14px var(--sans);color:var(--muted);cursor:pointer;text-decoration:underline}
+.fine{margin-top:12px;font-size:12px;line-height:1.5;color:var(--muted)}
+.done{text-align:center;padding:18px 4px 8px}
+.done .tick{width:60px;height:60px;border-radius:50%;background:#2fb36d;display:grid;place-items:center;margin:0 auto 16px}
+.done .tick svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.done h3{font-size:26px;margin-bottom:8px}
+.done p{color:#34434b}
+.demo{margin-top:16px;padding:10px 12px;border-radius:10px;background:#FFF4D6;font-size:13px;color:#6b5200}
+
+/* ---------- footer ---------- */
+footer{padding:28px 0 12px;font-size:13px;color:var(--muted);text-align:center}
+footer a{color:inherit}
+
+/* ---------- sticky cta ---------- */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px 18px;background:rgba(247,243,237,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s ease}
+.sticky.on{transform:none}
+.sticky .btn{width:100%}
+@media (min-width:900px){.sticky{display:none}body{padding-bottom:0}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv,.js .bubble,.stamp{transition:none !important;opacity:1 !important;transform:none !important}
+  .stamp{transform:rotate(-6deg) !important}
+  .step.on{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="top"><b>Austin Jones</b><span id="loc">Santa Barbara</span><a id="backads" href="./" hidden>← All ads</a></div>
+  <div class="hero-img"><img src="joe-austin.jpg" alt="Austin and Joe smiling in front of Joe's Craftsman home in Santa Barbara"></div>
+  <div class="hero-copy">
+    <p class="eyebrow">Off-market · Santa Barbara</p>
+    <h1><span class="l">Joe's home was</span> <em class="l">never on Zillow.</em></h1>
+    <p class="lede">He asked for a great deal in Santa Barbara. A few months later he had the keys to a Craftsman no other buyer got to see.</p>
+    <a class="cue" href="#story">Here's how we did it <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
+  </div>
+</header>
+
+<main>
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="story-head rv">
+      <p class="eyebrow">How it happened</p>
+      <h2>From one message to the front porch.</h2>
+    </div>
+
+    <div class="beats" id="beats">
+      <div class="rail" id="rail"></div>
+
+      <article class="beat rv">
+        <div class="num">1</div>
+        <p class="when">Day one</p>
+        <h3>It started with a DM.</h3>
+        <p>Joe reached out on Instagram. He wanted a great deal in Santa Barbara, which is about the hardest thing to find here.</p>
+        <div class="card">
+          <div class="chat">
+            <div class="chat-top"><i></i>Direct message</div>
+            <div class="bubble them">Hey Austin, I'm on the hunt for a great deal in Santa Barbara. Can you help?</div>
+            <div class="bubble me">For sure. Honest advice up front: be patient.</div>
+            <div class="bubble me">Come by the office and we'll run your numbers before we look at a single house.</div>
+          </div>
+          <p class="note">Recreated for illustration.</p>
+        </div>
+      </article>
+
+      <article class="beat rv">
+        <div class="num">2</div>
+        <p class="when">Week one</p>
+        <h3>We worked backwards.</h3>
+        <p>Before any showings, Joe sat down with Austin and a lender. The numbers came first, the house second.</p>
+        <div class="card">
+          <ol class="steps">
+            <li><b>1</b><div><strong>What can you comfortably put down?</strong><span>No stretching to win a bidding war.</span></div></li>
+            <li><b>2</b><div><strong>What monthly payment fits your life?</strong><span>Lock that in before you fall for a house.</span></div></li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="beat rv">
+        <div class="num">3</div>
+        <p class="when">A few months later</p>
+        <h3>Then Austin made a call.</h3>
+        <p>Through local connections, he found a classic Craftsman on a great lot, with a ton of untapped potential. It was never listed publicly.</p>
+        <div class="card ghost">
+          <div class="ghost-img"><span class="stamp">Never listed</span></div>
+          <div class="ghost-body">
+            <strong>Classic Craftsman · Santa Barbara</strong>
+            <span>Found through Austin's local network</span>
+            <div class="zrow"><em><s>Zillow</s></em><em><s>Redfin</s></em><em><s>Open houses</s></em><em><s>Bidding war</s></em></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="beat rv">
+        <div class="num">4</div>
+        <p class="when">Today</p>
+        <h3>Joe got the keys.</h3>
+        <p>A great investment, and a place to call his own. Now he's bringing the Craftsman back to life.</p>
+        <figure class="card keys">
+          <img src="joe-austin.jpg" alt="Austin and Joe outside the Craftsman on closing day" loading="lazy">
+          <figcaption>Austin and Joe outside the Craftsman.</figcaption>
+        </figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <p class="eyebrow rv">Why off-market</p>
+    <h2 class="rv">On Zillow, you compete with everyone refreshing their feed.</h2>
+    <div class="why-grid">
+      <div class="rv"><strong>Far less competition</strong><span>Most buyers never hear about these homes, so you aren't bidding against a crowd.</span></div>
+      <div class="rv"><strong>Room to think</strong><span>You get time to run the numbers and negotiate from a stronger position.</span></div>
+      <div class="rv"><strong>A better shot at value</strong><span>Austin flips homes here himself, so he knows what a place is worth and what it can become.</span></div>
+    </div>
+    <blockquote class="quote rv">"Sometimes waiting for the right opportunity takes years. For Joe, it only took a few months."<cite>Austin Jones</cite></blockquote>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="wrap join-stack">
+    <div class="ask rv">
+      <p class="q">Want access to deals like this?</p>
+      <span class="down" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></svg></span>
+    </div>
+    <div class="join-head rv">
+      <h2>Join the <em>off-market list.</em></h2>
+      <p class="lede">From Ventura to the Santa Ynez Valley. When something fits, you hear about it before it ever hits the public sites.</p>
+      <p class="perks"><span>Free to join</span><span>Takes 30 seconds</span><span>No obligation</span></p>
+    </div>
+
+    <form class="form rv" id="form" novalidate>
+      <div id="flow">
+        <div class="prog"><i id="bar"></i></div>
+        <p class="stepno" id="stepno">Step 1 of 4</p>
+
+        <div class="step on" data-step="1">
+          <h3>What are you looking for?</h3>
+          <div class="choices" data-field="goal">
+            <button type="button" class="choice" data-v="A home to live in">
+              <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+              <span>A home to live in<small>A good deal on a place of my own</small></span>
+            </button>
+            <button type="button" class="choice" data-v="A fix and flip">
+              <svg viewBox="0 0 24 24"><path d="M14 6l4 4"/><path d="M4 20l9-9"/><path d="M13 3l8 8-3 3-8-8z"/></svg>
+              <span>A fix and flip<small>Buy it, remodel it, sell it</small></span>
+            </button>
+            <button type="button" class="choice" data-v="A long-term investment">
+              <svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M5 15l4-4 4 3 6-7"/><path d="M15 7h4v4"/></svg>
+              <span>A long-term investment<small>A rental or a hold</small></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="step" data-step="2">
+          <h3>Where, and what budget?</h3>
+          <label>Areas <span>(pick any)</span></label>
+          <div class="chips" id="areas">
+            <button type="button" class="chip">Santa Barbara</button>
+            <button type="button" class="chip">Montecito</button>
+            <button type="button" class="chip">Goleta</button>
+            <button type="button" class="chip">Carpinteria</button>
+            <button type="button" class="chip">Ventura</button>
+            <button type="button" class="chip">Santa Ynez Valley</button>
+          </div>
+          <label for="budget">Budget</label>
+          <select id="budget">
+            <option value="">Not sure yet</option>
+            <option>Under $1M</option>
+            <option>$1M to $1.5M</option>
+            <option>$1.5M to $2.5M</option>
+            <option>$2.5M and up</option>
+          </select>
+          <button type="button" class="btn" data-next>Next</button>
+        </div>
+
+        <div class="step" data-step="3">
+          <h3>How soon?</h3>
+          <div class="choices" data-field="timeline">
+            <button type="button" class="choice" data-v="Ready now"><span>Ready now<small>If the right one shows up</small></span></button>
+            <button type="button" class="choice" data-v="3 to 6 months"><span>In the next 3 to 6 months</span></button>
+            <button type="button" class="choice" data-v="Just watching"><span>Just watching for a great deal</span></button>
+          </div>
+        </div>
+
+        <div class="step" data-step="4">
+          <h3>Where should Austin reach you?</h3>
+          <label for="name">First name</label>
+          <input type="text" id="name" autocomplete="given-name">
+          <label for="email">Email</label>
+          <input type="email" id="email" autocomplete="email" inputmode="email">
+          <p class="err" id="err">Please add your name and a valid email.</p>
+          <label for="phone">Mobile <span>(optional: off-market homes go fast, want a text?)</span></label>
+          <input type="tel" id="phone" autocomplete="tel" inputmode="tel">
+          <button type="submit" class="btn">Join the off-market list</button>
+          <p class="fine">Austin will reach out personally. By adding your number you agree to receive texts about homes from Austin Jones. Message rates may apply. Reply STOP to opt out.</p>
+        </div>
+
+        <button type="button" class="back" id="back" hidden>Back</button>
+      </div>
+
+      <div class="done" id="done" hidden>
+        <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3>You're on the list<span id="hi"></span>.</h3>
+        <p id="sum"></p>
+        <p class="demo" id="demo">Demo mode: this form isn't connected yet, so nothing was sent.</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Austin Jones · BROKERAGE NAME · DRE #0000000 · Equal Housing Opportunity<br><a href="https://www.investor805.com">investor805.com</a></div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="#join">Join the off-market list</a></div>
+
+<script>
+/* Set this to a form service URL (for example Formspree) to receive leads. Empty = demo mode. */
+var FORM_ENDPOINT = "";
+
+(function(){
+  var $ = function(s, r){ return (r || document).querySelector(s) };
+  var $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)) };
+
+  /* pitch mode: when opened from the ad gallery, show a way back */
+  if (/[?&]from=ads/.test(location.search)) { $('#backads').hidden = false; $('#loc').hidden = true }
+
+  /* reveal on scroll */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } });
+    }, { threshold: .18, rootMargin: '0px 0px -8% 0px' });
+    $$('.rv').forEach(function(el){ io.observe(el) });
+  } else { $$('.rv').forEach(function(el){ el.classList.add('in') }) }
+
+  /* timeline rail + sticky button */
+  var beats = $('#beats'), rail = $('#rail'), sticky = $('#sticky'), hero = $('.hero'), join = $('#join');
+  function onScroll(){
+    var r = beats.getBoundingClientRect(), vh = window.innerHeight;
+    var p = Math.max(0, Math.min(1, (vh * .6 - r.top) / r.height));
+    rail.style.height = (p * (r.height - 16)) + 'px';
+    var pastHero = hero.getBoundingClientRect().bottom < 80;
+    var atForm = join.getBoundingClientRect().top < vh * .75;
+    sticky.classList.toggle('on', pastHero && !atForm);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* form */
+  var data = { goal: '', areas: [], budget: '', timeline: '' }, cur = 1, total = 4;
+  function show(n){
+    cur = n;
+    $$('.step').forEach(function(s){ s.classList.toggle('on', +s.dataset.step === n) });
+    $('#bar').style.width = (n / total * 100) + '%';
+    $('#stepno').textContent = 'Step ' + n + ' of ' + total;
+    $('#back').hidden = n === 1;
+  }
+  $$('.choices').forEach(function(group){
+    $$('.choice', group).forEach(function(b){
+      b.addEventListener('click', function(){
+        $$('.choice', group).forEach(function(x){ x.classList.remove('sel') });
+        b.classList.add('sel');
+        data[group.dataset.field] = b.dataset.v;
+        setTimeout(function(){ show(cur + 1) }, 220);
+      });
+    });
+  });
+  $$('#areas .chip').forEach(function(c){
+    c.setAttribute('aria-pressed', 'false');
+    c.addEventListener('click', function(){
+      var on = c.classList.toggle('sel');
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+  $('[data-next]').addEventListener('click', function(){
+    data.areas = $$('#areas .chip.sel').map(function(c){ return c.textContent });
+    data.budget = $('#budget').value;
+    show(3);
+  });
+  $('#back').addEventListener('click', function(){ show(cur - 1) });
+
+  $('#form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = $('#name'), email = $('#email');
+    var okN = name.value.trim().length > 0;
+    var okE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    name.classList.toggle('bad', !okN); email.classList.toggle('bad', !okE);
+    $('#err').classList.toggle('on', !(okN && okE));
+    if (!(okN && okE)) { (okN ? email : name).focus(); return }
+
+    var payload = { name: name.value.trim(), email: email.value.trim(), phone: $('#phone').value.trim(),
+      goal: data.goal, areas: data.areas.join(', '), budget: data.budget || 'Not sure yet', timeline: data.timeline };
+
+    function finish(){
+      $('#flow').hidden = true; $('#done').hidden = false;
+      $('#hi').textContent = ', ' + payload.name;
+      $('#sum').textContent = 'Austin will reach out personally when something fits.' +
+        (payload.goal ? ' Looking for: ' + payload.goal.toLowerCase() + (payload.areas ? ' · ' + payload.areas : '') + '.' : '');
+      $('#demo').hidden = !!FORM_ENDPOINT;
+    }
+    if (FORM_ENDPOINT) {
+      fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+        .then(finish).catch(function(){ $('#err').textContent = 'Something went wrong. Please try again.'; $('#err').classList.add('on') });
+    } else { finish() }
+  });
+})();
+</script>
+</body>
+</html>
