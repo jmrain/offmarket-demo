@@ -52,10 +52,19 @@ a{color:inherit}
 .tag u{margin-left:auto;text-decoration:none;color:var(--coral);letter-spacing:.04em;text-transform:none;font-size:13px}
 
 /* ---------- gallery ---------- */
-.gallery{padding:36px 0 72px;column-gap:34px;column-count:1;max-width:400px;margin:0 auto}
-@media (min-width:760px){.gallery{column-count:2;max-width:800px}}
-@media (min-width:1120px){.gallery{column-count:3;max-width:none}.slot.mid{position:relative;top:150px}}
-.slot{break-inside:avoid;margin:0 0 44px;display:block}
+.swipehint{margin:30px 0 0;text-align:center;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.gallery{display:flex;align-items:flex-start;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:18px max(20px,calc((100vw - 1180px)/2 + 20px)) 34px;scroll-padding-inline:max(20px,calc((100vw - 1180px)/2 + 20px))}
+.gallery::-webkit-scrollbar{display:none}
+.slot{flex:0 0 min(82vw,360px);scroll-snap-align:start;display:block}
+@media (max-width:759px){.gallery{scroll-padding-inline:9vw;padding-inline:9vw}.slot{scroll-snap-align:center}}
+.cnav{display:flex;align-items:center;justify-content:center;gap:16px;padding:0 20px 64px}
+.cnav button.arrow{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;transition:border-color .2s,opacity .2s}
+.cnav button.arrow:hover{border-color:var(--ink)}
+.cnav button.arrow:disabled{opacity:.35;cursor:default}
+.cnav button.arrow svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dots{display:flex;gap:8px}
+.dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:#cfc7ba;cursor:pointer;transition:background .2s,width .2s}
+.dots button[aria-current=true]{background:var(--coral);width:24px;border-radius:9px}
 .tag{display:flex;align-items:center;gap:8px;margin:0 4px 12px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .tag b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;letter-spacing:0}
 .ad{display:block;text-decoration:none;color:#1c1e21;background:#fff;border-radius:18px;overflow:hidden;font-family:var(--ui);
@@ -66,8 +75,6 @@ a{color:inherit}
 .ad:active{transform:translateY(-2px)}
 .why{margin:14px 6px 0;font-size:14px;line-height:1.5;color:#34434b}
 .why strong{font-family:var(--serif);font-weight:500;font-size:17px;display:block;color:var(--ink)}
-.js .slot{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-.js .slot.in{opacity:1;transform:none}
 
 /* shared ad chrome */
 .av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:500 15px var(--serif)}
@@ -203,7 +210,7 @@ a{color:inherit}
 }
 footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
 .intro h1{margin-bottom:24px}
-@media (prefers-reduced-motion:reduce){.tapdown{animation:none}.js .slot{opacity:1;transform:none;transition:none}.ad{transition:none}}
+@media (prefers-reduced-motion:reduce){.tapdown{animation:none}.ad{transition:none}}
 </style>
 </head>
 <body>
@@ -225,8 +232,9 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
   <span class="tapdown" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></svg></span>
 </header>
 
-<main class="wrap">
-<div class="gallery">
+<main>
+<p class="swipehint">Swipe to see all five →</p>
+<div class="gallery" id="gallery" tabindex="0" aria-label="Ad samples">
 
   <!-- 1 -->
   <div class="slot">
@@ -327,6 +335,11 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
   </div>
 
 </div>
+<div class="cnav">
+  <button type="button" class="arrow" id="prev" aria-label="Previous ad"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="dots" id="dots"></div>
+  <button type="button" class="arrow" id="next" aria-label="Next ad"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
 </main>
 
 <section class="dest">
@@ -351,12 +364,28 @@ footer{padding:26px 0 34px;text-align:center;font-size:13px;color:var(--muted)}
 
 <script>
 (function(){
-  var els = [].slice.call(document.querySelectorAll('.slot'));
-  if (!('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('in') }); return }
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } });
-  }, { threshold: .08 });
-  els.forEach(function(e, i){ e.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(e) });
+  var g = document.getElementById('gallery'), slots = [].slice.call(g.querySelectorAll('.slot'));
+  var dots = document.getElementById('dots'), prev = document.getElementById('prev'), next = document.getElementById('next');
+  function cur(){
+    var gl = g.getBoundingClientRect().left + parseFloat(getComputedStyle(g).scrollPaddingLeft || 0), best = 0, d = 1e9;
+    slots.forEach(function(s, i){ var x = Math.abs(s.getBoundingClientRect().left - gl); if (x < d) { d = x; best = i } });
+    if (g.scrollLeft + g.clientWidth >= g.scrollWidth - 4 && best < slots.length - 1 && innerWidth < 760) best = slots.length - 1;
+    return best;
+  }
+  function go(i){ i = Math.max(0, Math.min(slots.length - 1, i)); slots[i].scrollIntoView({ behavior: 'smooth', inline: innerWidth < 760 ? 'center' : 'start', block: 'nearest' }) }
+  slots.forEach(function(s, i){
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Ad ' + (i + 1));
+    b.addEventListener('click', function(){ go(i) }); dots.appendChild(b);
+  });
+  function sync(){
+    var c = cur(), end = g.scrollLeft + g.clientWidth >= g.scrollWidth - 4;
+    [].forEach.call(dots.children, function(b, i){ b.setAttribute('aria-current', i === c ? 'true' : 'false') });
+    prev.disabled = g.scrollLeft < 4; next.disabled = end;
+  }
+  prev.addEventListener('click', function(){ go(cur() - 1) });
+  next.addEventListener('click', function(){ var c = cur(); go(c + 1) });
+  var t; g.addEventListener('scroll', function(){ clearTimeout(t); t = setTimeout(sync, 60) }, { passive: true });
+  addEventListener('resize', sync); sync();
 })();
 </script>
 </body>
